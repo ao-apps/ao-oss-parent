@@ -64,9 +64,9 @@ along with ao-oss-parent.  If not, see <https://www.gnu.org/licenses/>.
       artifactId="@{documented.artifactId}"
       scmUrl="@{project.scm.url}"
     >
-    <ul>
-      <li><pre>com.stripe:stripe-java:jar:34.2.0 PGP key 0x13A4324B0B93CA280A36CBFD0D50EC67EBBEE268 has been revoked and public key is not available</pre></li>
-    </ul>
+      <ul>
+        <li><pre>com.stripe:stripe-java:jar:34.2.0 PGP key 0x13A4324B0B93CA280A36CBFD0D50EC67EBBEE268 has been revoked and public key is not available</pre></li>
+      </ul>
     </changelog:release>
 
     <changelog:release
