@@ -24,7 +24,7 @@ along with ao-oss-parent.  If not, see <https://www.gnu.org/licenses/>.
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/maven-v4_0_0.xsd">
   <modelVersion>4.0.0</modelVersion>
 
-  <groupId>com.aoapps</groupId><artifactId>ao-oss-parent</artifactId><version>1.30.0-POST-SNAPSHOT</version>
+  <groupId>com.aoapps</groupId><artifactId>ao-oss-parent</artifactId><version>1.31.0-SNAPSHOT</version>
   <packaging>pom</packaging>
 
   <properties>
@@ -3478,6 +3478,9 @@ along with ao-oss-parent.  If not, see <https://www.gnu.org/licenses/>.
         <!-- Flag that lets other places know this profile is active -->
         <development.active>true</development.active>
 
+        <!-- Non-reproducible local development builds to aid in cache busting like in ao-servlet-last-modified -->
+        <project.build.outputTimestamp>${maven.build.timestamp}</project.build.outputTimestamp>
+
         <!-- devMode and negated notDevMode flags, enabled in "development" profile, enforced must be disabled in "publish" profile -->
         <devMode>true</devMode>
         <notDevMode>false</notDevMode>
@@ -3659,6 +3662,9 @@ along with ao-oss-parent.  If not, see <https://www.gnu.org/licenses/>.
       <properties>
         <!-- Flag that lets other places know this profile is active -->
         <jenkins.active>true</jenkins.active>
+
+        <!-- While Jenkins development builds remain reproducible  -->
+        <project.build.outputTimestamp>${git.commit.time}</project.build.outputTimestamp>
 
         <!-- Only done in "Build" phase -->
         <!-- <pgpverify-check.phase>validate</pgpverify-check.phase> -->
