@@ -37,9 +37,9 @@ along with ao-oss-parent.  If not, see <https://www.gnu.org/licenses/>.
     shortTitle="Changelog"
     tocLevels="1"
     datePublished="2016-10-29T20:54:46-05:00"
-    dateModified="2026-12-09T02:07:27Z"
+    dateModified="2026-12-09T03:53:12Z"
   >
-    <c:set var="latestRelease" value="1.30.0" />
+    <c:set var="latestRelease" value="1.31.0" />
     <c:if test="${
       fn:endsWith('@{project.version}', '-SNAPSHOT')
       and !fn:endsWith('@{project.version}', '-POST-SNAPSHOT')
@@ -53,15 +53,25 @@ along with ao-oss-parent.  If not, see <https://www.gnu.org/licenses/>.
         scmUrl="@{project.scm.url}"
       >
         <!-- TODO: Integrate The Checker Framework into all builds? https://checkerframework.org/ -->
-        <ul>
-          <li>
-            Solved development-time cache busting, such as done by <core:link book="/servlet-last-modified" page="/index.jspx" />,
-            by setting <code>project.build.outputTimestamp = \${maven.build.timestamp}</code> in development profile
-            while still setting back to <code>project.build.outputTimestamp = \${git.commit.time}</code> in jenkins profile.
-          </li>
-        </ul>
       </changelog:release>
     </c:if>
+
+    <changelog:release
+      projectName="@{documented.name}"
+      version="1.31.0"
+      datePublished="2026-12-09T03:53:12Z"
+      groupId="@{project.groupId}"
+      artifactId="@{documented.artifactId}"
+      scmUrl="@{project.scm.url}"
+    >
+      <ul>
+        <li>
+          Solved development-time cache busting, such as done by <core:link book="/servlet-last-modified" page="/index.jspx" />,
+          by setting <code>project.build.outputTimestamp = \${maven.build.timestamp}</code> in development profile
+          while still setting back to <code>project.build.outputTimestamp = \${git.commit.time}</code> in jenkins profile.
+        </li>
+      </ul>
+    </changelog:release>
 
     <changelog:release
       projectName="@{documented.name}"
