@@ -37,7 +37,7 @@ along with ao-oss-parent.  If not, see <https://www.gnu.org/licenses/>.
     shortTitle="Changelog"
     tocLevels="1"
     datePublished="2016-10-29T20:54:46-05:00"
-    dateModified="2026-12-09T03:53:12Z"
+    dateModified="2026-12-25T09:35:43Z"
   >
     <c:set var="latestRelease" value="1.31.0" />
     <c:if test="${
@@ -53,6 +53,12 @@ along with ao-oss-parent.  If not, see <https://www.gnu.org/licenses/>.
         scmUrl="@{project.scm.url}"
       >
         <!-- TODO: Integrate The Checker Framework into all builds? https://checkerframework.org/ -->
+        <ul>
+          <li>
+            Added the new PGP key for <ao:a href="https://central.sonatype.com/artifact/com.stripe/stripe-java/35.0.0">stripe-java-35.0.0</ao:a>.
+            The previous signing key has been revoked.
+          </li>
+        </ul>
       </changelog:release>
     </c:if>
 
